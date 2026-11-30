@@ -50,7 +50,7 @@ describe('Smart Suggestions Engine', () => {
     await bookingService.createBooking(
       {
         resourceId: 'res-study-pod-a',
-        date: '2026-11-27',
+        date: '2028-10-15',
         startTime: '14:00',
         endTime: '15:00',
         purpose: 'Study Group',
@@ -65,7 +65,7 @@ describe('Smart Suggestions Engine', () => {
       category: 'STUDY_ROOM',
       capacity: 4,
       durationMinutes: 60,
-      date: '2026-11-27',
+      date: '2028-10-15',
       preferredTime: '14:00',
     });
 

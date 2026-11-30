@@ -35,7 +35,7 @@ describe('Check-In and Auto-Release System', () => {
     const booking = await bookingService.createBooking(
       {
         resourceId: 'res-checkin-test',
-        date: '2026-11-29',
+        date: '2028-10-15',
         startTime: '16:00',
         endTime: '17:00',
         purpose: 'Revision session',
@@ -59,7 +59,7 @@ describe('Check-In and Auto-Release System', () => {
     const booking = await bookingService.createBooking(
       {
         resourceId: 'res-checkin-test',
-        date: '2026-11-29',
+        date: '2028-10-15',
         startTime: '18:00',
         endTime: '19:00',
         purpose: 'Future locked session',
@@ -79,7 +79,7 @@ describe('Check-In and Auto-Release System', () => {
     const booking = await bookingService.createBooking(
       {
         resourceId: 'res-checkin-test',
-        date: '2026-11-29',
+        date: '2028-10-15',
         startTime: '16:00',
         endTime: '17:00',
         purpose: 'Revision session before checkout',
@@ -95,7 +95,7 @@ describe('Check-In and Auto-Release System', () => {
     await checkInService.checkIn(booking.id, user);
 
     // Verify slots are occupied
-    let locks = await slotLockRepository.getLocksForResourceAndDate('res-checkin-test', '2026-11-29');
+    let locks = await slotLockRepository.getLocksForResourceAndDate('res-checkin-test', '2028-10-15');
     expect(locks.length).toBeGreaterThan(0);
 
     // Check out
@@ -105,7 +105,7 @@ describe('Check-In and Auto-Release System', () => {
     expect(outResult.booking.checkedOutAt).toBeDefined();
 
     // Verify slot locks were released in database
-    locks = await slotLockRepository.getLocksForResourceAndDate('res-checkin-test', '2026-11-29');
+    locks = await slotLockRepository.getLocksForResourceAndDate('res-checkin-test', '2028-10-15');
     expect(locks).toHaveLength(0);
   });
 
@@ -113,7 +113,7 @@ describe('Check-In and Auto-Release System', () => {
     const booking = await bookingService.createBooking(
       {
         resourceId: 'res-checkin-test',
-        date: '2026-11-29',
+        date: '2028-10-15',
         startTime: '10:00',
         endTime: '11:00',
         purpose: 'Expired session',
@@ -137,14 +137,14 @@ describe('Check-In and Auto-Release System', () => {
     expect(updated.status).toBe('NO_SHOW');
 
     // Verify slot locks were freed in DynamoDB / database
-    const locks = await slotLockRepository.getLocksForResourceAndDate('res-checkin-test', '2026-11-29');
+    const locks = await slotLockRepository.getLocksForResourceAndDate('res-checkin-test', '2028-10-15');
     expect(locks).toHaveLength(0);
 
     // Verify another user can now book that exact time slot!
     const newBooking = await bookingService.createBooking(
       {
         resourceId: 'res-checkin-test',
-        date: '2026-11-29',
+        date: '2028-10-15',
         startTime: '10:00',
         endTime: '11:00',
         purpose: 'Recovered Slot Booking',

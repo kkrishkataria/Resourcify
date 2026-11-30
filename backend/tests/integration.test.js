@@ -105,7 +105,7 @@ describe('Resourcify (Thapar TIET) REST API End-to-End Integration Tests', () =>
 
   it('GET /api/availability - retrieves 30-min slot calendar for a Thapar resource', async () => {
     const res = await request(app)
-      .get('/api/availability?resourceId=res-tiet-lab-01&date=2026-11-25')
+      .get('/api/availability?resourceId=res-tiet-lab-01&date=2028-10-15')
       .set('x-user-id', 'tiet-std-01')
       .set('x-user-role', 'STUDENT');
 
@@ -122,7 +122,7 @@ describe('Resourcify (Thapar TIET) REST API End-to-End Integration Tests', () =>
       .set('x-user-role', 'STUDENT')
       .send({
         resourceId: 'res-tiet-study-02',
-        date: '2026-12-01',
+        date: '2028-10-15',
         startTime: '16:00',
         endTime: '17:30',
         purpose: 'Capstone Project Review at Central Library',
@@ -144,7 +144,7 @@ describe('Resourcify (Thapar TIET) REST API End-to-End Integration Tests', () =>
         category: 'STUDY_ROOM',
         capacity: 4,
         durationMinutes: 60,
-        date: '2026-11-26',
+        date: '2028-10-15',
         preferredTime: '10:00',
         purpose: 'Automated study allocation in NNCL',
       });
@@ -157,7 +157,7 @@ describe('Resourcify (Thapar TIET) REST API End-to-End Integration Tests', () =>
 
   it('GET /api/suggestions - returns intelligent alternatives when query provided', async () => {
     const res = await request(app)
-      .get('/api/suggestions?resourceId=res-tiet-lab-01&date=2026-11-25&preferredTime=10:00&durationMinutes=60')
+      .get('/api/suggestions?resourceId=res-tiet-lab-01&date=2028-10-15&preferredTime=10:00&durationMinutes=60')
       .set('x-user-id', 'tiet-std-01')
       .set('x-user-role', 'STUDENT');
 

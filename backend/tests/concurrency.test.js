@@ -41,7 +41,7 @@ describe('Concurrent Booking Stress Test', () => {
         .createBooking(
           {
             resourceId: 'res-concurrent-room',
-            date: '2026-11-28',
+            date: '2028-10-15',
             startTime: '15:00',
             endTime: '16:00',
             purpose: `Contention request from ${user.name}`,
